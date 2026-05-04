@@ -1,17 +1,19 @@
-﻿#include <iostream>
+#include <iostream>
 #include <cmath>
-
-int main() {
+#include <iomanip>
+using namespace std;
+int main()
+{
+    setlocale(LC_ALL, "");
+    cout << fixed << setprecision(6);
     double max_val = 0;
-    int max_index = 0;
-
-    for (int i = 1; i <= 25; ++i) {
-        double u = (8.0 * i) / (1.0 + 0.05 * i * sqrt(i));
-        if (u > max_val) {
-            max_val = u;
-            max_index = i;
+    int max_in = 0;
+    for (int i = 1; i <= 25; i += 1) {
+        double u = 8 * i / (1 + 0.05 * i * pow(i, 1.0 / 2.0));
+            if (u > max_val) {
+                max_val = u;
+                max_in = i;
         }
     }
-
-    std::cout << "b) Max value = " << max_val << " at index " << max_index << std::endl;
+    cout << "Результат:" << max_val << ";" << max_in << endl;
 }
